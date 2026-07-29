@@ -51,11 +51,13 @@ from a local `.env.local` file into source control.
 | `NEXT_PUBLIC_APPWRITE_ENDPOINT` | Yes | No | Production Appwrite HTTPS API endpoint |
 | `NEXT_PUBLIC_APPWRITE_PROJECT_ID` | Yes | No | Production project ID |
 | `NEXT_PUBLIC_APPWRITE_PROJECT_NAME` | Optional | No | Descriptive project name only |
-| `APPWRITE_API_KEY` | Yes | Yes | Server key with only `rows.write` and `execution.write` |
+| `APPWRITE_API_KEY` | Yes | Yes | Server key with `sessions.write`, `rows.read`, `rows.write`, and `execution.write` |
 | `APPWRITE_DATABASE_ID` | Yes | No | `acrylic_innovations`, unless the resource ID is changed deliberately |
 | `APPWRITE_ENQUIRIES_TABLE_ID` | Yes | No | `enquiries`, unless changed deliberately |
+| `APPWRITE_CMS_TABLE_ID` | Yes | No | `site_content`, unless changed deliberately |
 | `APPWRITE_EMAIL_FUNCTION_ID` | Yes | No | Deployed enquiry-email function ID |
 | `ENQUIRY_IP_HASH_SALT` | Yes | Yes | Random value of at least 32 characters |
+| `ADMIN_EMAILS` | Yes | Yes | Comma-separated Appwrite user emails allowed to access `/admin` |
 
 The following variables belong to the Appwrite Function, not the website host:
 
@@ -114,9 +116,30 @@ Create the database and `enquiries` table exactly as described in
 [`appwrite/README.md`](./appwrite/README.md).
 
 - Leave browser table permissions empty.
-- Grant the website server key only `rows.write` and `execution.write`.
+- Grant the website runtime key only `sessions.write`, `rows.read`,
+  `rows.write`, and `execution.write`.
 - Do not grant users or guests direct write access.
 - Store the key only as a secret website-host variable.
+
+### Website editor
+
+The private editor is available at `/admin`. Before using it:
+
+1. Add `APPWRITE_CMS_TABLE_ID=site_content` and `ADMIN_EMAILS` to the website
+   host.
+2. Create each authorized editor as an email/password user in Appwrite Auth.
+   There is no public registration route.
+3. Run `pnpm appwrite:setup-cms` locally with a temporary setup key that
+   includes `tables.read` and `tables.write`.
+4. Confirm the `content`, `schemaVersion`, and `updatedBy` columns show as
+   available in Appwrite.
+5. Replace the temporary setup key with the restricted runtime key described
+   above, then redeploy.
+
+The CMS table and rows have no browser permissions. Public content reads and
+editor writes happen through the Next.js server. Admin sessions use an
+HTTP-only, secure, same-site cookie, and every write checks both the Appwrite
+session and the `ADMIN_EMAILS` allowlist.
 
 ### Email function
 
@@ -308,4 +331,3 @@ still be checked separately:
 
 - [Rolling back a Vercel deployment](https://vercel.com/docs/deployments/rollback-production-deployment)
 - [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)
-

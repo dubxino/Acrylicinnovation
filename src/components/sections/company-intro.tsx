@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animation/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import type { SiteContent } from "@/lib/cms/schema";
 
 const focusAreas = [
   "Commercial displays",
@@ -10,29 +11,34 @@ const focusAreas = [
   "Custom fabricated pieces",
 ];
 
-export function CompanyIntro() {
+export function CompanyIntro({
+  home,
+  general,
+}: {
+  home: SiteContent["home"];
+  general: SiteContent["general"];
+}) {
   return (
     <section className="border-b border-line bg-white py-20 sm:py-28">
       <Container>
         <Reveal className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
-              Acrylic Innovations
+              {home.introEyebrow}
             </p>
             <p className="mt-5 max-w-sm text-sm leading-7 text-neutral-500">
-              Glass &amp; Plastic Engraving LLC
-              <span className="mt-1 block">Dubai, United Arab Emirates</span>
+              {general.companyName}
+              <span className="mt-1 block">
+                {general.city}, {general.country}
+              </span>
             </p>
           </div>
           <div>
             <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-neutral-950 sm:text-5xl">
-              Built around the way your product, message, or space needs to
-              perform.
+              {home.introTitle}
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-neutral-600">
-              We bring acrylic fabrication, engraving, signage, exhibition
-              displays, joinery, promotional items, and maintenance together
-              for commercial requirements across the UAE.
+              {home.introDescription}
             </p>
             <ButtonLink href="/about" variant="text" className="mt-8">
               About Acrylic Innovations

@@ -5,13 +5,12 @@ import { ImageReveal } from "@/components/animation/image-reveal";
 import { VisualPlaceholder } from "@/components/ui/visual-placeholder";
 import {
   projectCategories,
-  projectPlaceholders,
-} from "@/content/projects";
-import type { ProjectCategory } from "@/types/project";
+  type CmsProject,
+} from "@/lib/cms/schema";
 
-type Filter = "All" | ProjectCategory;
+type Filter = "All" | CmsProject["category"];
 
-export function ProjectGallery() {
+export function ProjectGallery({ projects }: { projects: CmsProject[] }) {
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const filters: readonly Filter[] = ["All", ...projectCategories];
 
@@ -36,11 +35,11 @@ export function ProjectGallery() {
       </div>
       <p className="sr-only" aria-live="polite">
         {activeFilter === "All"
-          ? `Showing all ${projectPlaceholders.length} project placeholders.`
+          ? `Showing all ${projects.length} projects.`
           : `Showing projects in ${activeFilter}.`}
       </p>
       <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {projectPlaceholders.map((project) => {
+        {projects.map((project) => {
           const isVisible =
             activeFilter === "All" || project.category === activeFilter;
           return (
@@ -50,10 +49,19 @@ export function ProjectGallery() {
               className="group"
             >
               <ImageReveal className="overflow-hidden" hoverScale={1.025}>
-                <VisualPlaceholder
-                  label={`${project.category} project image placeholder`}
-                  className="aspect-[4/3]"
-                />
+                {project.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={project.imageUrl}
+                    alt={project.imageAlt || project.title}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                ) : (
+                  <VisualPlaceholder
+                    label={`${project.category} project image placeholder`}
+                    className="aspect-[4/3]"
+                  />
+                )}
               </ImageReveal>
               <div className="border-b border-line py-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent-strong">
@@ -63,7 +71,8 @@ export function ProjectGallery() {
                   {project.title}
                 </h2>
                 <p className="mt-2 text-sm text-neutral-500">
-                  Project details pending client-supplied content.
+                  {project.description ||
+                    "Project details pending client-supplied content."}
                 </p>
               </div>
             </article>

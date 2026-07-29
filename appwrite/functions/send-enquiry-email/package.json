@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "node-appwrite": "^27.1.0",
+    "node-appwrite": "20.2.1",
     "resend": "^6.18.1"
   },
   "devDependencies": {

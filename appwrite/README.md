@@ -1,18 +1,38 @@
 # Appwrite enquiry resources
 
-Phase 5 uses Appwrite's current TablesDB API from the server only.
+The website uses Appwrite's current TablesDB API from the server only for
+enquiries and editable website content.
 
 ## Required resources
 
 - Database ID: `acrylic_innovations`
 - Table ID: `enquiries`
+- CMS table ID: `site_content`
 - Browser permissions: none
 - Row permissions created by the website: empty
 
 Create the database and table in the Appwrite Console before enabling the
-enquiry endpoint. The server API key must use the least privilege needed to
-create and update enquiry rows and execute the designated email function:
-`rows.write` and `execution.write`.
+enquiry endpoint. The runtime server API key needs `sessions.write`,
+`rows.read`, `rows.write`, and `execution.write`. A separate temporary setup
+key with `tables.read` and `tables.write` can provision the CMS table and then
+be revoked.
+
+## Website editor resources
+
+Run `pnpm appwrite:setup-cms` after adding the Appwrite variables to
+`.env.local`. The script creates the configured database when it is absent,
+then creates a private `site_content` table with these columns:
+
+| Key | Type | Required |
+| --- | --- | --- |
+| `content` | string (500,000 characters) | Yes |
+| `schemaVersion` | integer | Yes |
+| `updatedBy` | email | Yes |
+
+The editor stores one row with ID `website`. Keep table and row browser
+permissions empty. Add authorized email/password users under Appwrite Auth and
+list their exact email addresses in the website's comma-separated
+`ADMIN_EMAILS` variable. The app provides no public user-registration route.
 
 ## Table columns
 

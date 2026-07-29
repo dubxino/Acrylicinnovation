@@ -11,14 +11,15 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:all": "pnpm test && pnpm test:e2e"
+    "test:all": "pnpm test && pnpm test:e2e",
+    "appwrite:setup-cms": "node --env-file=.env.local scripts/setup-appwrite-cms.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.5.7",
     "lucide-react": "^1.27.0",
     "motion": "^12.43.0",
     "next": "16.2.12",
-    "node-appwrite": "^27.1.0",
+    "node-appwrite": "20.2.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.83.0",

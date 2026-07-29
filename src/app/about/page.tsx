@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VisualPlaceholder } from "@/components/ui/visual-placeholder";
+import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -30,13 +31,15 @@ const reasons = [
   "A clear commitment to using only confirmed requirements and approved project information.",
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const content = await getCmsContent();
+
   return (
     <>
       <PageHero
         eyebrow="About us"
-        title="Ideas shaped for real commercial spaces."
-        description="Acrylic Innovations Glass & Plastic Engraving LLC is a UAE-based company focused on custom displays, signage, exhibition solutions, formed acrylic, joinery, promotional items, and maintenance."
+        title={content.about.heroTitle}
+        description={content.about.heroDescription}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         canonicalPath="/about"
       />
@@ -47,20 +50,12 @@ export default function AboutPage() {
             <div>
               <SectionHeading
                 eyebrow="Company overview"
-                title="A practical fabrication partner for presentation-led requirements."
+                title={content.about.overviewTitle}
               />
               <div className="mt-7 space-y-5 text-base leading-8 text-neutral-600">
-                <p>
-                  Our approved service scope brings together acrylic display
-                  manufacturing, signage, exhibitions, bending and moulding,
-                  joinery, promotional items, and maintenance.
-                </p>
-                <p>
-                  The work is intended for commercial applications where
-                  products, information, spaces, and brand elements need a clear
-                  physical presence. Detailed history, facilities, and company
-                  milestones will be added only after client confirmation.
-                </p>
+                {content.about.overviewParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </div>
             <VisualPlaceholder
@@ -82,9 +77,7 @@ export default function AboutPage() {
               Mission
             </h2>
             <p className="mt-5 leading-8 text-neutral-600">
-              To translate commercial requirements into considered acrylic,
-              display, signage, joinery, and promotional solutions that fit
-              their intended use and presentation.
+              {content.about.mission}
             </p>
           </Reveal>
           <Reveal delay={0.08} className="bg-white p-8 sm:p-10">
@@ -96,9 +89,7 @@ export default function AboutPage() {
               Vision
             </h2>
             <p className="mt-5 leading-8 text-neutral-600">
-              To be a trusted UAE fabrication resource for businesses that
-              value clear thinking, purposeful design, and coordinated
-              commercial presentation.
+              {content.about.vision}
             </p>
           </Reveal>
         </Container>

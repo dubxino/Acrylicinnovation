@@ -1,8 +1,8 @@
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
-import type { Service } from "@/types/service";
+import type { CmsService } from "@/lib/cms/schema";
 
-export function ServiceSchema({ service }: { service: Service }) {
+export function ServiceSchema({ service }: { service: CmsService }) {
   const url = `${siteConfig.url}/services/${service.slug}`;
   const schema = {
     "@context": "https://schema.org",
