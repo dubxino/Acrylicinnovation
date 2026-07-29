@@ -1,18 +1,18 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { Container } from "@/components/ui/container";
 import { SiteLogo } from "@/components/layout/site-logo";
+import { Container } from "@/components/ui/container";
 import { footerNavigationGroups } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
+import type { SiteContent } from "@/lib/cms/schema";
 
-export function Footer() {
+export function Footer({ general }: { general: SiteContent["general"] }) {
   return (
     <footer className="border-t border-neutral-800 bg-[#111514] py-12 text-white sm:py-16">
       <Container className="grid gap-12 lg:grid-cols-[1.35fr_2fr]">
         <div>
           <SiteLogo inverse />
           <p className="mt-6 max-w-md text-sm leading-7 text-neutral-400">
-            {siteConfig.description}
+            {general.description}
           </p>
           <Link
             href="/contact"
@@ -45,9 +45,11 @@ export function Footer() {
         </nav>
         <div className="border-t border-neutral-800 pt-6 text-xs leading-6 text-neutral-400 lg:col-span-2 lg:flex lg:items-center lg:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}
+            © {new Date().getFullYear()} {general.companyName}
           </p>
-          <p>Dubai, United Arab Emirates</p>
+          <p>
+            {general.city}, {general.country}
+          </p>
         </div>
       </Container>
     </footer>

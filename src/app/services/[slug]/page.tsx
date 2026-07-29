@@ -9,7 +9,8 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceIcon } from "@/components/ui/service-icon";
 import { VisualPlaceholder } from "@/components/ui/visual-placeholder";
-import { getServiceBySlug, services } from "@/config/services";
+import { services } from "@/config/services";
+import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
 type ServicePageProps = {
@@ -24,7 +25,8 @@ export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const content = await getCmsContent();
+  const service = content.services.find((item) => item.slug === slug);
 
   if (!service) {
     return {};
@@ -39,7 +41,8 @@ export async function generateMetadata({
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const content = await getCmsContent();
+  const service = content.services.find((item) => item.slug === slug);
 
   if (!service) {
     notFound();

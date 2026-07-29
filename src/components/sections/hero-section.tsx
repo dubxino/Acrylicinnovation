@@ -6,8 +6,13 @@ import {
 } from "@/components/animation/stagger";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import type { SiteContent } from "@/lib/cms/schema";
 
-export function HeroSection() {
+export function HeroSection({
+  content,
+}: {
+  content: SiteContent["home"];
+}) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-[#f3f4f0]">
       <div className="technical-grid absolute inset-0 opacity-55" aria-hidden="true" />
@@ -16,21 +21,21 @@ export function HeroSection() {
           <StaggerItem>
             <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
               <span className="h-px w-9 bg-accent" aria-hidden="true" />
-              Acrylic fabrication across the UAE
+              {content.eyebrow}
             </p>
           </StaggerItem>
           <StaggerItem>
             <h1 className="max-w-4xl text-[clamp(3rem,7vw,6.8rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-neutral-950">
-              Precision
-              <span className="block text-accent">fabrication.</span>
-              Innovative solutions.
+              {content.headlineStart}
+              <span className="block text-accent">
+                {content.headlineAccent}
+              </span>
+              {content.headlineEnd}
             </h1>
           </StaggerItem>
           <StaggerItem>
             <p className="mt-8 max-w-xl text-lg leading-8 text-neutral-600 sm:text-xl">
-              Custom acrylic displays, signage, engraving, exhibition solutions,
-              joinery, and promotional products for commercial spaces across the
-              UAE.
+              {content.description}
             </p>
           </StaggerItem>
           <StaggerItem>

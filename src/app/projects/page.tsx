@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
+import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
 const ProjectGallery = dynamic(() =>
@@ -17,7 +18,9 @@ export const metadata = createPageMetadata({
   path: "/projects",
 });
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const content = await getCmsContent();
+
   return (
     <>
       <PageHero
@@ -29,7 +32,7 @@ export default function ProjectsPage() {
       />
       <section className="bg-white py-16 sm:py-24">
         <Container>
-          <ProjectGallery />
+          <ProjectGallery projects={content.projects} />
         </Container>
       </section>
       <ContactCta />

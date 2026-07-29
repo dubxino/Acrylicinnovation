@@ -5,7 +5,7 @@ import { ContactCta } from "@/components/sections/contact-cta";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { ServiceIcon } from "@/components/ui/service-icon";
-import { services } from "@/config/services";
+import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -15,7 +15,9 @@ export const metadata = createPageMetadata({
   path: "/services",
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services } = await getCmsContent();
+
   return (
     <>
       <PageHero

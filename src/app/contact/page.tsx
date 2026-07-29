@@ -3,7 +3,7 @@ import { Reveal } from "@/components/animation/reveal";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
-import { siteConfig } from "@/config/site";
+import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -13,13 +13,17 @@ export const metadata = createPageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const content = await getCmsContent();
+  const { general } = content;
+  const whatsappNumber = general.whatsapp.replace(/\D/g, "");
+
   return (
     <>
       <PageHero
         eyebrow="Contact us"
-        title="Tell us what you need to create."
-        description="Share the application, location, dimensions, visual direction, or other project information you already have. Confirmed contact options are shown below."
+        title={content.contact.heroTitle}
+        description={content.contact.heroDescription}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         canonicalPath="/contact"
       />
@@ -31,7 +35,7 @@ export default function ContactPage() {
               Contact details
             </p>
             <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-neutral-950">
-              Acrylic Innovations
+              {general.shortName}
             </h2>
             <address className="mt-8 not-italic">
               <ul className="space-y-6 text-sm leading-7 text-neutral-600">
@@ -42,10 +46,10 @@ export default function ContactPage() {
                       Email
                     </span>
                     <a
-                      href={`mailto:${siteConfig.contact.email}`}
+                      href={`mailto:${general.email}`}
                       className="mt-1 block font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4"
                     >
-                      {siteConfig.contact.email}
+                      {general.email}
                     </a>
                   </div>
                 </li>
@@ -56,11 +60,13 @@ export default function ContactPage() {
                       Location
                     </span>
                     <span className="mt-1 block font-medium text-neutral-950">
-                      Dubai, United Arab Emirates
+                      {general.city}, {general.country}
                     </span>
-                    <span className="block text-neutral-500">
-                      Full address pending confirmation
-                    </span>
+                    {general.address ? (
+                      <span className="block text-neutral-500">
+                        {general.address}
+                      </span>
+                    ) : null}
                   </div>
                 </li>
                 <li className="flex gap-4">
@@ -69,7 +75,16 @@ export default function ContactPage() {
                     <span className="block text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
                       Phone
                     </span>
-                    <span className="mt-1 block">Pending confirmation</span>
+                    {general.phone ? (
+                      <a
+                        href={`tel:${general.phone}`}
+                        className="mt-1 block font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4"
+                      >
+                        {general.phone}
+                      </a>
+                    ) : (
+                      <span className="mt-1 block">Pending confirmation</span>
+                    )}
                   </div>
                 </li>
                 <li className="flex gap-4">
@@ -81,7 +96,18 @@ export default function ContactPage() {
                     <span className="block text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
                       WhatsApp
                     </span>
-                    <span className="mt-1 block">Pending confirmation</span>
+                    {whatsappNumber ? (
+                      <a
+                        href={`https://wa.me/${whatsappNumber}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-1 block font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4"
+                      >
+                        {general.whatsapp}
+                      </a>
+                    ) : (
+                      <span className="mt-1 block">Pending confirmation</span>
+                    )}
                   </div>
                 </li>
               </ul>
@@ -91,7 +117,7 @@ export default function ContactPage() {
                 Operating hours
               </p>
               <p className="mt-2 text-sm text-neutral-600">
-                Pending client confirmation
+                {general.operatingHours || "Pending client confirmation"}
               </p>
             </div>
             <div
@@ -127,10 +153,10 @@ export default function ContactPage() {
                   The enquiry form requires JavaScript. You can still contact us
                   by email at{" "}
                   <a
-                    href={`mailto:${siteConfig.contact.email}`}
+                    href={`mailto:${general.email}`}
                     className="font-semibold text-neutral-950 underline underline-offset-4"
                   >
-                    {siteConfig.contact.email}
+                    {general.email}
                   </a>
                   .
                 </p>

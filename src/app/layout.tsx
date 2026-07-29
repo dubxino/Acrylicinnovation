@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SiteStructuredData } from "@/components/seo/site-structured-data";
 import { siteConfig } from "@/config/site";
+import { getCmsContent } from "@/lib/cms/content";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,11 +29,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const content = await getCmsContent();
+
   return (
     <html
       lang="en-AE"
@@ -40,7 +43,7 @@ export default function RootLayout({
       className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SiteStructuredData />
+        <SiteStructuredData general={content.general} />
         <noscript>
           <style>{`
             [data-motion-decorative="true"] {
@@ -59,7 +62,7 @@ export default function RootLayout({
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <Footer />
+        <Footer general={content.general} />
       </body>
     </html>
   );

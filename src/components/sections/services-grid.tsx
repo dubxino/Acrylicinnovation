@@ -8,17 +8,23 @@ import {
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceIcon } from "@/components/ui/service-icon";
-import { services } from "@/config/services";
+import type { CmsService, SiteContent } from "@/lib/cms/schema";
 
-export function ServicesGrid() {
+export function ServicesGrid({
+  services,
+  content,
+}: {
+  services: CmsService[];
+  content: SiteContent["home"];
+}) {
   return (
     <section className="bg-background py-20 sm:py-28">
       <Container>
         <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="What we make"
-            title="Specialist services for ideas that need a physical form."
-            description="From a single branded piece to a coordinated commercial display requirement, choose the service that best fits your project."
+            title={content.servicesTitle}
+            description={content.servicesDescription}
           />
           <Link
             href="/services"
