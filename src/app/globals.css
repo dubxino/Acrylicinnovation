@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f4;
+  --foreground: #151817;
+  --accent: #087f83;
+  --accent-strong: #05676a;
+  --accent-soft: #dff1ef;
+  --line: #d9ddda;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --font-sans: var(--font-geist-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:where(a, button, input, select, textarea, [tabindex]) {
+  outline-offset: 4px;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.technical-grid {
+  background-image:
+    linear-gradient(to right, rgb(21 24 23 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(21 24 23 / 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.acrylic-shadow {
+  box-shadow:
+    0 24px 60px rgb(9 44 44 / 0.13),
+    inset 0 1px 0 rgb(255 255 255 / 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-motion-decorative="true"] {
+    transform: none !important;
+  }
+}

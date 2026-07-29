@@ -1,0 +1,7 @@
+packages:
+  - "."
+  - "appwrite/functions/*"
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
