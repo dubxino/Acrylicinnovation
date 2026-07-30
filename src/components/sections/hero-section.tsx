@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { ImageReveal } from "@/components/animation/image-reveal";
 import {
   StaggerContainer,
@@ -6,6 +7,7 @@ import {
 } from "@/components/animation/stagger";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { heroVisual } from "@/config/visual-assets";
 import type { SiteContent } from "@/lib/cms/schema";
 
 export function HeroSection({
@@ -57,22 +59,26 @@ export function HeroSection({
           className="relative mx-auto w-full max-w-xl lg:max-w-none"
         >
           <div className="relative aspect-[4/4.45] overflow-hidden border border-neutral-300 bg-[#d9e3e0]">
-            <div className="technical-grid absolute inset-0 opacity-70" />
-            <div className="absolute inset-x-[12%] bottom-[8%] top-[13%] border border-white/80 bg-white/25 backdrop-blur-[2px] acrylic-shadow" />
-            <div className="absolute bottom-[15%] left-[4%] h-[58%] w-[52%] -skew-y-6 border border-accent/70 bg-teal-100/35 shadow-2xl backdrop-blur-sm" />
-            <div className="absolute right-[4%] top-[7%] h-[60%] w-[45%] skew-y-6 border border-white/90 bg-white/35 shadow-xl backdrop-blur-sm" />
-            <div className="absolute bottom-[10%] right-[10%] h-[29%] w-[58%] border border-neutral-900/25 bg-neutral-950/85" />
-            <div className="absolute bottom-[17%] right-[17%] max-w-52 text-right text-sm font-medium uppercase leading-6 tracking-[0.15em] text-white">
-              Form
-              <span className="block text-teal-200">Function</span>
-              Finish
-            </div>
-            <p className="absolute left-5 top-5 max-w-32 text-[0.65rem] font-semibold uppercase leading-5 tracking-[0.18em] text-neutral-700">
-              Neutral visual placeholder
-            </p>
-            <div className="absolute bottom-5 left-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-neutral-800">
-              Project imagery pending
-              <ArrowDownRight aria-hidden="true" className="size-4" />
+            <Image
+              src={heroVisual.src}
+              alt={heroVisual.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 42vw, (min-width: 640px) 70vw, 100vw"
+              className="object-cover"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-neutral-950/65 via-transparent to-white/5"
+              aria-hidden="true"
+            />
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
+              <p className="max-w-48 text-xs font-semibold uppercase leading-5 tracking-[0.17em]">
+                Precision fabrication
+                <span className="block text-teal-200">Made for real spaces</span>
+              </p>
+              <span className="border border-white/45 bg-neutral-950/35 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.15em] backdrop-blur-sm">
+                Acrylic Innovations
+              </span>
             </div>
           </div>
           <div

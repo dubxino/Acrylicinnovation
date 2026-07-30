@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ImageReveal } from "@/components/animation/image-reveal";
-import { VisualPlaceholder } from "@/components/ui/visual-placeholder";
+import { getProjectVisual } from "@/config/visual-assets";
 import {
   projectCategories,
   type CmsProject,
@@ -57,10 +58,18 @@ export function ProjectGallery({ projects }: { projects: CmsProject[] }) {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 ) : (
-                  <VisualPlaceholder
-                    label={`${project.category} project image placeholder`}
-                    className="aspect-[4/3]"
-                  />
+                  <div className="relative aspect-[4/3] overflow-hidden border border-line bg-neutral-100">
+                    <Image
+                      src={getProjectVisual(project.category).src}
+                      alt={
+                        project.imageAlt ||
+                        getProjectVisual(project.category).alt
+                      }
+                      fill
+                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                 )}
               </ImageReveal>
               <div className="border-b border-line py-5">

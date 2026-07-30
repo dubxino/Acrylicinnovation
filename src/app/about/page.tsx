@@ -1,10 +1,11 @@
 import { Check, Compass, Eye, Target } from "lucide-react";
+import Image from "next/image";
 import { Reveal } from "@/components/animation/reveal";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { VisualPlaceholder } from "@/components/ui/visual-placeholder";
+import { aboutVisual } from "@/config/visual-assets";
 import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -58,10 +59,22 @@ export default async function AboutPage() {
                 ))}
               </div>
             </div>
-            <VisualPlaceholder
-              label="Company and workshop image placeholder"
-              className="aspect-[4/3]"
-            />
+            <div className="relative aspect-[4/3] overflow-hidden border border-line bg-neutral-100">
+              <Image
+                src={aboutVisual.src}
+                alt={aboutVisual.alt}
+                fill
+                sizes="(min-width: 1024px) 43vw, 100vw"
+                className="object-cover"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-neutral-950/45 to-transparent"
+                aria-hidden="true"
+              />
+              <span className="absolute bottom-5 left-5 border border-white/40 bg-neutral-950/35 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+                Workshop quality review
+              </span>
+            </div>
           </Reveal>
         </Container>
       </section>

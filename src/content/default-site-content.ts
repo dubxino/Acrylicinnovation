@@ -1,4 +1,5 @@
 import { services } from "@/config/services";
+import { getProjectVisual } from "@/config/visual-assets";
 import { siteConfig } from "@/config/site";
 import { projectPlaceholders } from "@/content/projects";
 import type { SiteContent } from "@/lib/cms/schema";
@@ -32,9 +33,9 @@ export const defaultSiteContent: SiteContent = {
     servicesTitle: "Specialist services for ideas that need a physical form.",
     servicesDescription:
       "From a single branded piece to a coordinated commercial display requirement, choose the service that best fits your project.",
-    projectsTitle: "A gallery structure ready for real project stories.",
+    projectsTitle: "Fabrication ideas brought into focus.",
     projectsDescription:
-      "Project imagery and descriptions will be added only after client materials and publication approval are supplied.",
+      "Explore representative visual concepts across acrylic displays, signage, exhibitions, engraving, joinery, and promotional work.",
   },
   about: {
     heroTitle: "Ideas shaped for real commercial spaces.",
@@ -65,10 +66,11 @@ export const defaultSiteContent: SiteContent = {
   })),
   projects: projectPlaceholders.map((project) => ({
     id: project.id,
-    title: project.title,
+    title: `${project.category} concept`,
     category: project.category,
-    description: "Project details pending client-supplied content.",
-    imageUrl: "",
-    imageAlt: "",
+    description:
+      "Representative visual showing the finish, setting, and presentation this service can support.",
+    imageUrl: getProjectVisual(project.category).src,
+    imageAlt: getProjectVisual(project.category).alt,
   })),
 };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/animation/reveal";
 import { ServiceSchema } from "@/components/seo/service-schema";
@@ -8,8 +9,11 @@ import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceIcon } from "@/components/ui/service-icon";
-import { VisualPlaceholder } from "@/components/ui/visual-placeholder";
 import { services } from "@/config/services";
+import {
+  getServiceVisual,
+  portfolioVisuals,
+} from "@/config/visual-assets";
 import { getCmsContent } from "@/lib/cms/content";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -87,10 +91,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 turnaround times are confirmed only for an approved project.
               </p>
             </div>
-            <VisualPlaceholder
-              label={`${service.title} image placeholder`}
-              className="aspect-[4/3]"
-            />
+            <div className="relative aspect-[4/3] overflow-hidden border border-line bg-neutral-100">
+              <Image
+                src={getServiceVisual(service.slug).src}
+                alt={getServiceVisual(service.slug).alt}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </Reveal>
         </Container>
       </section>
@@ -166,18 +175,23 @@ export default async function ServicePage({ params }: ServicePageProps) {
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Related projects"
-              title="Project examples will appear here."
-              description="No project names or imagery are published until the client supplies approved content and confirms permission to use it."
+              eyebrow="Representative visuals"
+              title="See the service in a commercial setting."
+              description="These concept visuals show the type of finish and presentation the service can support. Final project details are confirmed for each requirement."
             />
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((number) => (
-              <Reveal key={number} delay={number * 0.05}>
-                <VisualPlaceholder
-                  label={`${service.title} — Project ${String(number).padStart(2, "0")}`}
-                  className="aspect-[4/3]"
-                />
+            {portfolioVisuals.map((visual, index) => (
+              <Reveal key={visual.src} delay={(index + 1) * 0.05}>
+                <div className="relative aspect-[4/3] overflow-hidden border border-line bg-neutral-100">
+                  <Image
+                    src={visual.src}
+                    alt={visual.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
               </Reveal>
             ))}
           </div>

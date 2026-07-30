@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { ImageReveal } from "@/components/animation/image-reveal";
 import { Reveal } from "@/components/animation/reveal";
@@ -8,9 +9,8 @@ import {
 } from "@/components/animation/stagger";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { getProjectVisual } from "@/config/visual-assets";
 import type { CmsProject, SiteContent } from "@/lib/cms/schema";
-
-const tones = ["bg-[#dbe8e5]", "bg-[#e8e5dc]", "bg-[#dfe3e7]"];
 
 export function FeaturedProjects({
   projects,
@@ -53,14 +53,17 @@ export function FeaturedProjects({
                       className="aspect-[4/3] w-full object-cover"
                     />
                   ) : (
-                    <div
-                      className={`technical-grid relative aspect-[4/3] overflow-hidden border border-line ${tones[index % tones.length]}`}
-                    >
-                      <div className="absolute inset-[15%] border border-white/80 bg-white/25 backdrop-blur-[2px]" />
-                      <div className="absolute bottom-[10%] right-[8%] h-[52%] w-[48%] border border-accent/50 bg-teal-100/30" />
-                      <span className="absolute left-4 top-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-neutral-600">
-                        Image placeholder
-                      </span>
+                    <div className="relative aspect-[4/3] overflow-hidden border border-line bg-neutral-100">
+                      <Image
+                        src={getProjectVisual(project.category).src}
+                        alt={
+                          project.imageAlt ||
+                          getProjectVisual(project.category).alt
+                        }
+                        fill
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                        className="object-cover"
+                      />
                     </div>
                   )}
                 </ImageReveal>
@@ -74,7 +77,7 @@ export function FeaturedProjects({
                     </h3>
                   </div>
                   <span className="text-xs text-neutral-500">
-                    {project.imageUrl ? "Published" : "Pending image"}
+                    {project.imageUrl ? "Published" : `Featured 0${index + 1}`}
                   </span>
                 </div>
               </article>
