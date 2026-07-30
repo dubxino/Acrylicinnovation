@@ -1,7 +1,7 @@
 import "server-only";
 
 import { Client, Functions, TablesDB } from "node-appwrite";
-import { getServerEnv } from "@/lib/env/server";
+import { getAppwriteEnv } from "@/lib/env/server";
 
 type AppwriteServerServices = {
   tablesDB: TablesDB;
@@ -15,7 +15,7 @@ export function getAppwriteServerServices(): AppwriteServerServices {
     return cachedServices;
   }
 
-  const env = getServerEnv();
+  const env = getAppwriteEnv();
   const client = new Client()
     .setEndpoint(env.NEXT_PUBLIC_APPWRITE_ENDPOINT)
     .setProject(env.NEXT_PUBLIC_APPWRITE_PROJECT_ID)

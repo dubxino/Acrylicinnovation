@@ -50,6 +50,8 @@ export async function PUT(request: Request) {
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
+    console.error("Failed to save CMS content.", error);
+
     const message =
       error instanceof z.ZodError
         ? (error.issues[0]?.message ?? "Please check the content fields.")

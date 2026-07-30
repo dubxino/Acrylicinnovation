@@ -8,7 +8,7 @@ import {
   siteContentSchema,
   type SiteContent,
 } from "@/lib/cms/schema";
-import { getServerEnv } from "@/lib/env/server";
+import { getAppwriteEnv } from "@/lib/env/server";
 
 const CMS_ROW_ID = "website";
 
@@ -24,7 +24,7 @@ function getCmsTableId() {
 
 async function loadCmsContent(): Promise<SiteContent> {
   try {
-    const env = getServerEnv();
+    const env = getAppwriteEnv();
     const { tablesDB } = getAppwriteServerServices();
     const row = await tablesDB.getRow<CmsContentRow>({
       databaseId: env.APPWRITE_DATABASE_ID,
@@ -51,7 +51,7 @@ export async function saveCmsContent(
     throw new Error("Website content is too large to save.");
   }
 
-  const env = getServerEnv();
+  const env = getAppwriteEnv();
   const { tablesDB } = getAppwriteServerServices();
 
   await tablesDB.upsertRow<CmsContentRow>({
