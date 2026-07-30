@@ -4,12 +4,12 @@ export type SiteVisual = {
 };
 
 export const heroVisual: SiteVisual = {
-  src: "/images/hero-acrylic-workshop.png",
+  src: "/images/hero-acrylic-workshop-v2.png",
   alt: "A finished clear acrylic retail display at a precision workshop station.",
 };
 
 export const aboutVisual: SiteVisual = {
-  src: "/images/about-fabrication-workshop.png",
+  src: "/images/about-fabrication-workshop-v2.png",
   alt: "Precision-cut acrylic components arranged in a modern fabrication workshop.",
 };
 
@@ -24,7 +24,7 @@ const signageVisual: SiteVisual = {
 };
 
 const exhibitionVisual: SiteVisual = {
-  src: "/images/project-exhibition-stand.png",
+  src: "/images/project-exhibition-stand-v2.png",
   alt: "A modern exhibition stand with curved translucent acrylic features.",
 };
 
