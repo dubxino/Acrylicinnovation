@@ -5,12 +5,12 @@ export type SiteVisual = {
 
 export const heroVisual: SiteVisual = {
   src: "/images/hero-acrylic-workshop.png",
-  alt: "A fabricator finishing a clear acrylic retail display in a modern workshop.",
+  alt: "A finished clear acrylic retail display at a precision workshop station.",
 };
 
 export const aboutVisual: SiteVisual = {
   src: "/images/about-fabrication-workshop.png",
-  alt: "Two fabrication specialists inspecting precision-cut acrylic components.",
+  alt: "Precision-cut acrylic components arranged in a modern fabrication workshop.",
 };
 
 const retailVisual: SiteVisual = {
